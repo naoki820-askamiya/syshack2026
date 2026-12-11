@@ -18,6 +18,8 @@ const [{ createGuestRouter }, { errorHandler }, { default: personsRouter }, { de
 
 async function api(t: test.TestContext, secure = false) {
   const repo = new ProtocolRepository(); const runtime = protocolRuntime(); let enabled = true; let calls = 0;
+  // Keep the router and fake repository on the same clock without mocking I/O timers.
+  t.mock.timers.enable({ apis: ['Date'], now: repo.clock.getTime() });
   const app = express(); app.use(express.json());
   app.use('/api/guest', createGuestRouter({ repository: repo, runtime: () => enabled ? runtime : null,
     origin: () => runtime.origin, provider: { generate: async () => { calls++; return { terminal: true, result: makeValidV2Result() }; } } }));

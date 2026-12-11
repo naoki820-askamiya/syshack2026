@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "fix/node-22-24-0-20261209": false
+    }
+  },
   "rewrites": [
     { "source": "/guest", "destination": "/index.html" },
     { "source": "/forgot-password", "destination": "/index.html" },
